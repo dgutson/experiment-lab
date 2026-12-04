@@ -131,8 +131,10 @@ An experiment, in order:
 each combination of the values of the params named in the list keys, as rows of `runs`.
 `transcript(path)` is a Claude Code transcript (JSONL; a glob reads several) as rows, one per item of
 a message: file, line, time, role, kind (text, thinking, tool_use, tool_result), tool, call, input
-(JSON), text, error (the call failed), message, model, and each API call's context_tokens and
-output_tokens, on its first row only, so that `sum()` counts each call once.
+(JSON), text, error (the call failed), message, model, each API call's context_tokens and
+output_tokens, on its first row only, so that `sum()` counts each call once, and the entry's uuid,
+meta and sidechain (true for text the person did not type: what the harness added, such as a
+skill's text, and a subagent's turns), user_type, entrypoint and cwd.
 
 The project's own view files are listed in its row of `lab.experiments`, column `views`; read
 those files for what each view holds. A query asked again and again goes in a view file

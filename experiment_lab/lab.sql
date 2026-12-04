@@ -86,6 +86,9 @@ WITH texts AS (
             ELSE c ->> 'content' END AS text,
         (c ->> 'is_error')::boolean AS error, e ->> '$.message.id' AS message, e ->> '$.message.model' AS model,
         e -> '$.message.usage' AS usage, e ->> '$.message.stop_reason' AS stop_reason,
+        e ->> '$.uuid' AS uuid, coalesce((e ->> '$.isMeta')::boolean, FALSE) AS meta,
+        coalesce((e ->> '$.isSidechain')::boolean, FALSE) AS sidechain, e ->> '$.userType' AS user_type,
+        e ->> '$.entrypoint' AS entrypoint, e ->> '$.cwd' AS cwd,
         role = 'assistant' AND row_number() OVER (PARTITION BY file, message ORDER BY line, item) = 1 AS first
     FROM items
 )
@@ -94,7 +97,8 @@ SELECT file, line, time, role, kind, max(tool) OVER (PARTITION BY file, call) AS
     message, model,
     CASE WHEN first THEN (usage ->> 'input_tokens')::bigint + coalesce((usage ->> 'cache_read_input_tokens')::bigint, 0)
         + coalesce((usage ->> 'cache_creation_input_tokens')::bigint, 0) END AS context_tokens,
-    CASE WHEN first AND stop_reason IS NOT NULL THEN (usage ->> 'output_tokens')::bigint END AS output_tokens
+    CASE WHEN first AND stop_reason IS NOT NULL THEN (usage ->> 'output_tokens')::bigint END AS output_tokens,
+    uuid, meta, sidechain, user_type, entrypoint, cwd
 FROM parts ORDER BY file, line, item;
 
 -- One row per file logged for a run: run, experiment, project, name (which may
