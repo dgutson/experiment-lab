@@ -466,9 +466,11 @@ A later run changes what it returns, so a record's evidence cites the runs it re
 An agent trial is a run that logs the agent's transcript, as `transcript.jsonl`. The macro
 `transcript(path)` gives a Claude Code transcript (a JSONL file, or the files of a glob) as rows, one
 per item of a message: file, line, time, role, kind (text, thinking, tool_use, tool_result), tool,
-call, input, text, error, message, model, and each API call's `context_tokens` (input, cache read
+call, input, text, error, message, model, each API call's `context_tokens` (input, cache read
 and cache creation) and `output_tokens`, on its first row only, so that `sum()` counts each call
-once. A session's transcript, under `~/.claude/projects`, has every call's tokens; the output of
+once, and the entry's `uuid`, `meta` and `sidechain` (true for text the person did not type: what
+the harness added, such as a skill's text, and a subagent's turns), `user_type`, `entrypoint` and
+`cwd`. A session's transcript, under `~/.claude/projects`, has every call's tokens; the output of
 `claude -p --output-format stream-json` counts output tokens before each call ends, and the macro
 leaves them NULL there:
 
