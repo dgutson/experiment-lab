@@ -889,6 +889,7 @@ Candidate bindings: "note", "status", "minutes", "project", "run"
 
 LINE 1: SELECT nosuch FROM runs
                ^
+the view runs has the columns run, experiment, project, name, status, start_time, tags, params, metrics, end_time, started, ended, minutes, note
 exit 1
 
 $ q "FROM params"

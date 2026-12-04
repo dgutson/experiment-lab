@@ -92,23 +92,27 @@ def project_of(con: DuckDBPyConnection, a: argparse.Namespace) -> str | None:
     return project
 
 
-def views_with(con: DuckDBPyConnection, error: duckdb.Error) -> str:
+def views_with(con: DuckDBPyConnection, sql: str, error: duckdb.Error) -> str:
     """For an error about a column that is not found, a line naming the views
-    that have that column; '' if none has it."""
+    that have that column, then one with the columns of each view that sql
+    reads; '' if there are none."""
     found = re.search(r'(?:Referenced column|column named) "([^"]+)"', str(error))
     if not found:
         return ""
-    names = [v.name for v in query.view_columns(con) if found[1] in v.columns.split(", ")]
-    if not names:
-        return ""
-    return f"\ncolumn {found[1]} is in the view{'s' if len(names) > 1 else ''} {', '.join(names)}"
+    views = query.view_columns(con)
+    names = [v.name for v in views if found[1] in v.columns.split(", ")]
+    read = {name.lower() for name in re.findall(r"\b(?:FROM|JOIN)\s+(\w+)\b(?!\.)", sql, re.IGNORECASE)}
+    lines = [f"column {found[1]} is in the view{'s' if len(names) > 1 else ''} {', '.join(names)}"] if names else []
+    lines += [f"the view {v.name} has the columns {v.columns}" for v in views if v.name in read]
+    return "".join(f"\n{line}" for line in lines)
 
 
 def explained(con: DuckDBPyConnection, sql: str, error: duckdb.Error) -> str:
     """The error with its list of candidate functions cut to three, and a line
-    naming the fix where one is known: the views that have a column not found,
-    the map columns of runs for the tables params, tags and metrics, the new
-    name of a renamed view, and a cast for params and tags, which are text."""
+    naming the fix where one is known: the views that have a column not found
+    and the columns of the views read, the map columns of runs for the tables
+    params, tags and metrics, the new name of a renamed view, and a cast for
+    params and tags, which are text."""
     text = re.sub(r"(Candidate functions:\n(?:\t.*\n){3})(?:\t.*\n)+", "\\1\t…\n", str(error))
     table = re.search(r"Table with name (\w+) does not exist", text)
     if table and table[1] in ("params", "tags", "metrics"):
@@ -117,7 +121,7 @@ def explained(con: DuckDBPyConnection, sql: str, error: duckdb.Error) -> str:
         text += f"\nthe view {table[1]} is now named {RENAMED[table[1]]}"
     if "VARCHAR" in text and re.search(r"\b(params|tags)\[", sql):
         text += "\nparams and tags are text: cast one for a number, as params['rate']::INT or ::DOUBLE"
-    return text + views_with(con, error)
+    return text + views_with(con, sql, error)
 
 
 def print_results(con: DuckDBPyConnection, sql: str, limit: int, cut: int | None) -> None:
