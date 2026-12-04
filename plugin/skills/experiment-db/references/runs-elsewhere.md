@@ -8,8 +8,10 @@ name unless given). A result that needs computing goes through a script instead:
 `run = lab.run_by_id("<run id>")`, then `run.log_metrics(...)`, `run.log_file(...)`, `run.end()`.
 
 `rec end --at "2026-09-10 12:58"` (`run.end(at=...)`) gives an end earlier than now, and
-`rec run --start T` (`lab.run(start=...)`) a start earlier than now. A time, in rec and in `lab.py`
-alike, is ISO 8601 text, local unless it ends in `Z` or an offset: `"2026-09-10 12:00"`, or
+`rec run --start T` (`lab.run(start=...)`) a start earlier than now. In Python, such a run is opened
+without `with`, since a `with` block ends its run again when the block ends:
+`run = lab.run(EXPERIMENT, NAME, start=T)`, its results, then `run.end(at=T2)`. A time, in rec and in
+`lab.py` alike, is ISO 8601 text, local unless it ends in `Z` or an offset: `"2026-09-10 12:00"`, or
 `2026-09-10T10:00Z` as it is, with no conversion by hand; in Python it may be a `datetime` too. A
 run logged after the work without its times shows a duration of seconds, which the pages count as
 measured.
