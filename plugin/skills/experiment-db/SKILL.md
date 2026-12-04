@@ -89,8 +89,8 @@ An experiment, in order:
   produced it, `lab.run_by_id("<run id>")`, with `set_tags` or `log_metrics`. N measurements of one
   number in a run (one
   per session or repetition) go under one key with `step=` set to each, and their mean or count
-  under a key of its own: `runs.metrics` holds a key's value of the highest step, `lab.metrics`
-  every step. Run `q .keys` before naming a new key, and reuse the project's spelling. A result
+  under a key of its own: `runs.metrics` holds a key's value of the highest step, then the latest
+  time, so a corrected value goes at the step of the value it corrects; `lab.metrics` every step. Run `q .keys` before naming a new key, and reuse the project's spelling. A result
   that is not one number, such as each judge's choice on each criterion, goes in a JSON file
   logged with `run.log_json`, not in many metric keys; q reads it through its path in the view
   `files` (a table function takes no column):
