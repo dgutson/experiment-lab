@@ -213,7 +213,7 @@ of column names, then a line per row, cells joined by " | " and not padded.
 
 usage: q [--project P | --all] [--max N] [--full] "SQL"   (SQL from stdin when omitted)
        q [--project P | --all] .views                     (each view and its columns)
-       q [--project P | --all] [--max N] .keys            (the keys of the runs)
+       q [--project P | --all] [--max N] .keys            (the keys of the runs, all unless --max)
 
 The database is lab.db in the data folder ($EXPERIMENT_LAB_DATA, else
 ~/lab-data), attached read-only as the catalog lab with the tables
@@ -238,7 +238,8 @@ that is not found names the views that have it; one about the table params,
 tags or metrics, the map column of runs; one about a view that was renamed,
 its new name; one about text in params or tags, a cast; a list of candidate
 functions is cut to three. .keys lists each key of the tags, params and
-metrics of the runs in the view runs, with the number of runs that have it.
+metrics of the runs in the view runs, with the number of runs that have it,
+every key unless --max is given.
 
 positional arguments:
   sql

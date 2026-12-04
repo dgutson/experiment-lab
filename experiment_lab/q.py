@@ -3,7 +3,7 @@ of column names, then a line per row, cells joined by " | " and not padded.
 
 usage: q [--project P | --all] [--max N] [--full] "SQL"   (SQL from stdin when omitted)
        q [--project P | --all] .views                     (each view and its columns)
-       q [--project P | --all] [--max N] .keys            (the keys of the runs)
+       q [--project P | --all] [--max N] .keys            (the keys of the runs, all unless --max)
 
 The database is lab.db in the data folder ($EXPERIMENT_LAB_DATA, else
 ~/lab-data), attached read-only as the catalog lab with the tables
@@ -28,7 +28,8 @@ that is not found names the views that have it; one about the table params,
 tags or metrics, the map column of runs; one about a view that was renamed,
 its new name; one about text in params or tags, a cast; a list of candidate
 functions is cut to three. .keys lists each key of the tags, params and
-metrics of the runs in the view runs, with the number of runs that have it.
+metrics of the runs in the view runs, with the number of runs that have it,
+every key unless --max is given.
 """
 import argparse
 import re
@@ -70,11 +71,11 @@ def arguments() -> argparse.Namespace:
     which = p.add_mutually_exclusive_group()
     which.add_argument("--project")
     which.add_argument("--all", action="store_true")
-    p.add_argument("--max", type=int, default=40)
+    p.add_argument("--max", type=int)
     p.add_argument("--full", action="store_true")
     p.add_argument("sql", nargs="?")
     a = p.parse_args()
-    if a.max < 1:
+    if a.max is not None and a.max < 1:
         p.error("--max must be 1 or more")
     return a
 
@@ -138,14 +139,14 @@ def print_results(con: DuckDBPyConnection, sql: str, limit: int, cut: int | None
         print("ok", file=sys.stderr)
 
 
-def answer(con: DuckDBPyConnection, sql: str, limit: int, cut: int | None) -> None:
+def answer(con: DuckDBPyConnection, sql: str, limit: int | None, cut: int | None) -> None:
     if sql.strip() == ".views":
         for name, columns in query.view_columns(con):
             print(f"{name}: {columns}")
     elif sql.strip() == ".keys":
-        show(query.table(con.execute(KEYS), limit), cut, ordered=True)
+        show(query.table(con.execute(KEYS), limit or sys.maxsize), cut, ordered=True)
     else:
-        print_results(con, sql, limit, cut)
+        print_results(con, sql, limit or 40, cut)
 
 
 def main() -> None:
