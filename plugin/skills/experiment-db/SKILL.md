@@ -21,7 +21,9 @@ An experiment, in order:
 4. The work, inside `with lab.run(...)` (below), so that the lab measures how long each run took.
    Work that runs elsewhere (a background job, an agent trial, another tool) starts with `rec run
    EXPERIMENT NAME --note T`, which prints the run's id, then, on stderr, how to end the run with its
-   results; for times earlier than now, or results that a script computes, read
+   results. For times earlier than now: `rec run EXPERIMENT NAME --start T`, then `rec end <run id>
+   --at T [--metric K=V ...] [--tag K=V ...] [--file PATH[=NAME] ...]`, local times as
+   `"2026-09-10 12:00"`. For results that a script computes, read
    [references/runs-elsewhere.md](references/runs-elsewhere.md).
 5. `rec add finding "TITLE" --in NAME --text "what the runs showed" --evidence run:<run id>`, with
    `--answers <question id>` when step 3 wrote one; a next step left to the owner's choice, `rec add
