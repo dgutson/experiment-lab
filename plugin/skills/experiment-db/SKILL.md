@@ -32,7 +32,9 @@ An experiment, in order:
 - Run `q`, `rec` and `lab.py` in the project's folder or one below it; they work in that project. If
   `q` is not on the PATH, ask the owner where experiment-lab is.
 - `q "SQL"` runs DuckDB SQL over the project's views (the table below, then the project's view
-  files; `--project P` for another project's, `--all` for every project's) on `lab.db`, attached
+  files; `--project P` for another project's, `--all` for every project's, only when the question
+  names other projects, with the column `project` in the SELECT: "our" runs are this project's) on
+  `lab.db`, attached
   read-only as the catalog `lab`, and prints the rows of each SELECT, at most 40 (`--max N`,
   `--full` for long cells), after `-- statement N` when there are several: a line of column names,
   a line per row and a line of their count, with no line between, so line 2 is the first row
