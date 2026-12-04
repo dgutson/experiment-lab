@@ -24,7 +24,8 @@ An experiment, in order:
    results; for times earlier than now, or results that a script computes, read
    [references/runs-elsewhere.md](references/runs-elsewhere.md).
 5. `rec add finding "TITLE" --in NAME --text "what the runs showed" --evidence run:<run id>`, with
-   `--answers <question id>` when step 3 wrote one.
+   `--answers <question id>` when step 3 wrote one; a next step left to the owner's choice, `rec add
+   question`, so that `rec open` lists it.
 6. If the idea failed, `rec experiment NAME --dead-end`, and the finding says why.
 7. When a change that a record describes is undone, or a later result shows the record wrong, `rec set
    ID status=superseded`, and the record that says so cites it, `--evidence record:ID`.
