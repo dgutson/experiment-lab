@@ -44,7 +44,7 @@ An experiment, in order:
   only as stored: query them for what the views leave out, such as every value logged of a metric,
   with its `step` and `time` (`lab.metrics`).
 - `rec experiment NAME --text DESCRIPTION [--in PARENT] [--dead-end]` makes an experiment, or
-  changes it; the description, in Markdown, says what it measures and why, in the words a later
+  changes it, its description only with `--replace`; the description, in Markdown, says what it measures and why, in the words a later
   search would use. `rec add KIND "TITLE" --in EXPERIMENT --text T [--answers ID] [--evidence ITEM
   ...]` records a `decision`, `finding`, `protocol` rule or `question`, with `--in PROJECT` when no
   experiment fits; `--answers` closes that question. Evidence items: `run:<run id>`, `file:<~ or
