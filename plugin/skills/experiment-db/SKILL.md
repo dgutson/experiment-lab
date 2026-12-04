@@ -29,8 +29,10 @@ An experiment, in order:
 7. When a change that a record describes is undone, or a later result shows the record wrong, `rec set
    ID status=superseded`, and the record that says so cites it, `--evidence record:ID`.
 
-- Run `q`, `rec` and `lab.py` in the project's folder or one below it; they work in that project. If
-  `q` is not on the PATH, ask the owner where experiment-lab is.
+- Run `q`, `rec` and `lab.py` in the project's folder or one below it; they work in that project. In
+  any other folder, such as a scratchpad or another repository, name the project: `q --project P`,
+  `rec --project P`, `Lab(project="P")`. If `q` is not on the PATH, ask the owner where
+  experiment-lab is.
 - `q "SQL"` runs DuckDB SQL over the project's views (the table below, then the project's view
   files; `--project P` for another project's, `--all` for every project's) on `lab.db`, attached
   read-only as the catalog `lab`, and prints the rows of each SELECT, at most 40 (`--max N`,
