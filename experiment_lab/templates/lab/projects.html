@@ -5,7 +5,7 @@
 <h1>Projects</h1>
 {% if not listed %}{{ no_project() }}{% else %}
 <p class="meta">Every project, whatever the picker shows.</p>
-<div class="scroll"><table>
+<div class="scroll"><table class="sortable">
 <thead><tr><th>Project</th><th>Created</th><th>Description</th><th>Folder</th><th>Experiments</th><th>Runs</th><th>Records</th><th></th></tr></thead>
 <tbody>
 {% for p in listed %}<tr><td><a href="{{ url('experiment', p.name) }}">{{ p.name }}</a></td><td>{{ p.created }}</td><td>{{ p.description }}</td><td>{{ p.folder }}</td><td class="n">{{ p.experiments }}</td><td class="n">{{ p.runs }}</td><td class="n">{{ p.records }}</td>

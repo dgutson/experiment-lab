@@ -211,7 +211,8 @@ when it is opened before the work starts, as a `with lab.run(...)` block around 
 `rec run` before work that runs elsewhere (below).
 
 The Projects page lists every project, whatever the picker shows: when it was made, its description,
-its folder and the number of experiments below it and of their runs and records. Its Delete button
+its folder and the number of experiments below it and of their runs and records. A click on a
+column's heading sorts the table by that column. Its Delete button
 asks first, in a dialog whose default button is Cancel, then deletes from `lab.db` the project, the
 experiments below it and their runs, with their params, tags, metrics and files, and records, and
 removes the runs' folders from `files/` in the data folder. The project's folder, files folder and
