@@ -7,7 +7,8 @@ is picked, and show their project's name in the picker's place, with the
 picker's width so that the links after it stay where they are. The nav links
 to the four pages open the project that the page shows. The Projects
 page, which lists every project with a button that deletes one, and the About
-page leave that place empty.
+page leave that place empty. / and /lab open the Projects page, the first in
+the nav, since every other page but About shows one project.
 lab-server serves them with uvicorn at http://127.0.0.1:$EXPERIMENT_LAB_PORT
 (default 5000).
 
@@ -113,7 +114,7 @@ class Link(NamedTuple):
 # The pages of a project, which open the one picked unless their link names one.
 PROJECT_PAGES = [Link("Records", "/lab/"), Link("Experiments", "/lab/experiments"),
                  Link("Views and query", "/lab/query"), Link("Files", "/lab/file")]
-OTHER_PAGES = [Link("Projects", "/lab/projects"), Link("About", "/lab/about")]
+PROJECTS_PAGE, ABOUT_PAGE = Link("Projects", "/lab/projects"), Link("About", "/lab/about")
 
 
 class Listed(TypedDict):
@@ -267,7 +268,7 @@ def nav(project: object) -> list[Link]:
     """The nav's links. With a project's name, the links to the pages of a
     project open that project's, not the one the cookie keeps."""
     shown = f"?project={urllib.parse.quote(project)}" if isinstance(project, str) else ""
-    return [Link(link.text, link.href + shown) for link in PROJECT_PAGES] + OTHER_PAGES
+    return [PROJECTS_PAGE, *(Link(link.text, link.href + shown) for link in PROJECT_PAGES), ABOUT_PAGE]
 
 
 def url(kind: str, name: str) -> str:
@@ -731,8 +732,10 @@ def create_app(data: Path) -> FastAPI:
         return page(request, "error", 500, message=str(e))
 
     @app.get("/")
+    @app.get("/lab")
     def root() -> RedirectResponse:
-        return RedirectResponse("/lab/")
+        """The Projects page, where a reader starts: the other pages show the project picked."""
+        return RedirectResponse("/lab/projects")
 
     @app.get("/lab/health")
     def health() -> PlainTextResponse:
