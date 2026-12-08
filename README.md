@@ -61,10 +61,10 @@ session. A terminal command also runs from Claude Code's prompt with `!` before 
    ~/experiment-lab/bin/start.sh
    ```
 
-   It prints `running at http://127.0.0.1:5000/lab`; open that address to see the pages. The
-   server runs in the background until the computer restarts; after a restart, run `start.sh`
-   again. Only the pages need it: `rec`, `q` and logging scripts work without it. The lab's data,
-   the database `lab.db` and the runs' files, is in `~/lab-data` (see
+   It prints `running at http://127.0.0.1:5000/lab`; open that address to see the pages, starting
+   with Projects. The server runs in the background until the computer restarts; after a restart,
+   run `start.sh` again. Only the pages need it: `rec`, `q` and logging scripts work without it.
+   The lab's data, the database `lab.db` and the runs' files, is in `~/lab-data` (see
    [The data folder and a project's settings](#the-data-folder-and-a-projects-settings)).
 
 3. Install the plugin. The first command adds this repository as a marketplace, Claude Code's name
