@@ -24,7 +24,7 @@ h3 { font-size: 15px; margin: 16px 0 6px; color: var(--muted); }
 table { border-collapse: collapse; margin: 6px 0; font-size: 14px; }
 th, td { border: 1px solid var(--line); padding: 3px 8px; vertical-align: top; text-align: left; }
 th { background: var(--head); white-space: nowrap; }
-table.sortable th { cursor: pointer; user-select: none; }
+table.sortable th:not(:empty) { cursor: pointer; user-select: none; }
 th[data-dir="up"]::after { content: " ▲"; }
 th[data-dir="down"]::after { content: " ▼"; }
 td.n { text-align: right; font-variant-numeric: tabular-nums; }
@@ -73,8 +73,10 @@ dialog h2 { margin-top: 0; }
 <main>{% block main %}{% endblock %}</main>
 <script>
 // Click a heading of a sortable table to sort its rows; numbers sort as numbers.
+// An empty heading, such as one above buttons, does not sort.
 document.querySelectorAll("table.sortable").forEach(t => {
-  t.querySelectorAll("th").forEach((th, i) => th.addEventListener("click", () => {
+  t.querySelectorAll("th:not(:empty)").forEach(th => th.addEventListener("click", () => {
+    const i = th.cellIndex;
     const up = th.dataset.dir !== "up";
     t.querySelectorAll("th").forEach(h => delete h.dataset.dir);
     th.dataset.dir = up ? "up" : "down";
