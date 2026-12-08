@@ -4,7 +4,8 @@ search of them, their runs and records, its views with a query box, and its
 files folder. The pages they link to, of an experiment, a run, a record, a view
 or a file under the projects' folders and files folders, show the same whatever
 is picked, and show their project's name in the picker's place, with the
-picker's width so that the links after it stay where they are. The Projects
+picker's width so that the links after it stay where they are. The nav links
+to the four pages open the project that the page shows. The Projects
 page, which lists every project with a button that deletes one, and the About
 page leave that place empty.
 lab-server serves them with uvicorn at http://127.0.0.1:$EXPERIMENT_LAB_PORT
@@ -101,6 +102,18 @@ class Answer(NamedTuple):
 
 
 type Answers = list[Answer]
+
+
+class Link(NamedTuple):
+    """A link of the nav at the top of every page."""
+    text: str
+    href: str
+
+
+# The pages of a project, which open the one picked unless their link names one.
+PROJECT_PAGES = [Link("Records", "/lab/"), Link("Experiments", "/lab/experiments"),
+                 Link("Views and query", "/lab/query"), Link("Files", "/lab/file")]
+OTHER_PAGES = [Link("Projects", "/lab/projects"), Link("About", "/lab/about")]
 
 
 class Listed(TypedDict):
@@ -246,7 +259,15 @@ def page(request: Request, template: str, status_code: int = 200, **context: obj
         with contextlib.suppress(duckdb.Error, OSError):  # an error page of a missing lab.db
             projects = request.app.state.views.projects()
     context = {"projects": projects or [], "project": getattr(request.state, "project", None), **context}
+    context["nav"] = nav(context.get("label") or (context["project"] if context.get("picker") else None))
     return templates.TemplateResponse(request, f"lab/{template}.html", context, status_code=status_code)
+
+
+def nav(project: object) -> list[Link]:
+    """The nav's links. With a project's name, the links to the pages of a
+    project open that project's, not the one the cookie keeps."""
+    shown = f"?project={urllib.parse.quote(project)}" if isinstance(project, str) else ""
+    return [Link(link.text, link.href + shown) for link in PROJECT_PAGES] + OTHER_PAGES
 
 
 def url(kind: str, name: str) -> str:
